@@ -1,0 +1,10 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: interview-service-pdb
+  namespace: interview
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: interview-service

@@ -154,6 +154,20 @@ func rootHandler(w http.ResponseWriter, r *http.Request) {
 
 func main() {
 	port := getEnv("APP_PORT", "8080")
+	appName := getEnv("APP_NAME", "interview-service")
+	appEnv := getEnv("APP_ENV", "development")
+	appVersion := getEnv("APP_VERSION", "1.0.0")
+	logLevel := getEnv("LOG_LEVEL", "debug")
+	hostname, _ := os.Hostname()
+
+	log.Println("========================================")
+	log.Printf("  Application: %s", appName)
+	log.Printf("  Version:     %s", appVersion)
+	log.Printf("  Environment: %s", appEnv)
+	log.Printf("  Log Level:   %s", logLevel)
+	log.Printf("  Hostname:    %s", hostname)
+	log.Printf("  Port:        %s", port)
+	log.Println("========================================")
 
 	// Initialize Kubernetes client
 	if err := initKubeClient(); err != nil {
@@ -165,8 +179,7 @@ func main() {
 	http.HandleFunc("/info", infoHandler)
 	http.HandleFunc("/pods", podsHandler)
 
-	log.Printf("Starting server on port %s...\n", port)
-	log.Printf("Environment: %s\n", getEnv("APP_ENV", "development"))
+	log.Printf("Starting server on port %s...", port)
 
 	if err := http.ListenAndServe(":"+port, nil); err != nil {
 		log.Fatalf("Failed to start server: %v", err)

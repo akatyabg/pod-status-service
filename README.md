@@ -164,3 +164,74 @@ kind delete cluster --name interview-cluster
 | `/health` | GET    | Health check (liveness/readiness)      |
 | `/info`   | GET    | Application information                |
 | `/pods`   | GET    | List pods in namespace (requires RBAC) |
+
+## Environment-Specific Deployments (Kustomize)
+
+This project supports environment-specific deployments using Kustomize overlays.
+
+### Environment Differences
+
+| Setting         | Dev       | Staging   | Prod       |
+|-----------------|-----------|-----------|------------|
+| Replicas        | 1         | 2         | 3          |
+| CPU request     | 50m       | 100m      | 200m       |
+| Memory request  | 32Mi      | 64Mi      | 128Mi      |
+| LOG_LEVEL       | debug     | info      | warn       |
+| NetworkPolicy   | No        | No        | Yes        |
+| PDB             | No        | No        | Yes        |
+| HPA             | No        | No        | Yes (3-10) |
+
+### Deploy to an Environment
+
+```bash
+# Deploy to dev (1 replica, debug logging)
+kubectl apply -k kustomize/overlays/dev
+
+# Deploy to staging (2 replicas, info logging)
+kubectl apply -k kustomize/overlays/staging
+
+# Deploy to prod (3 replicas, warn logging + NetworkPolicy, PDB, HPA)
+kubectl apply -k kustomize/overlays/prod
+```
+
+### Preview Before Applying
+
+```bash
+# See what will be created
+kubectl kustomize kustomize/overlays/dev
+
+# Diff against current state
+kubectl diff -k kustomize/overlays/dev
+```
+
+### Switch Environments
+
+```bash
+# Delete current deployment
+kubectl delete -f k8s/
+# Or delete kustomize deployment
+kubectl delete -k kustomize/overlays/dev
+
+# Deploy new environment
+kubectl apply -k kustomize/overlays/staging
+```
+
+### Verify Environment
+
+Check the startup logs to see which environment is deployed:
+
+```bash
+kubectl logs -n interview -l app=interview-service | head -10
+```
+
+Example output:
+```
+========================================
+  Application: interview-service
+  Version:     1.0.0
+  Environment: staging
+  Log Level:   info
+  Hostname:    staging-interview-service-xxx
+  Port:        8080
+========================================
+```
