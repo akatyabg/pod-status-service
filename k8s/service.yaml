@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: interview-service
+  namespace: interview
+  labels:
+    app: interview-service
+spec:
+  type: NodePort
+  selector:
+    app: interview-service
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: 8080
+      nodePort: 30080

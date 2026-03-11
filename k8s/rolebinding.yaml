@@ -1,0 +1,15 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: interview-service-rolebinding
+  namespace: interview
+  labels:
+    app: interview-service
+subjects:
+  - kind: ServiceAccount
+    name: interview-service
+    namespace: interview
+roleRef:
+  kind: Role
+  name: interview-service-role
+  apiGroup: rbac.authorization.k8s.io
