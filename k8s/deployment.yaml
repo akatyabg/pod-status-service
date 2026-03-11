@@ -17,7 +17,6 @@ spec:
         app: interview-service
         version: v1
     spec:
-      serviceAccountName: interview-service
       containers:
         - name: interview-service
           image: interview-service:latest
