@@ -124,6 +124,9 @@ Welcome to the Interview Service!
 
 # Info endpoint
 {"app_name":"interview-service","environment":"production","hostname":"interview-service-xxx","version":"1.0.0"}
+
+# Pods endpoint
+{"namespace":"interview","pod_count":2,"pods":[{"name":"interview-service-xxx","namespace":"interview","status":"Running","ready":true,"ip":"10.244.1.5","node":"interview-cluster-worker","start_time":"2024-01-01T12:00:00Z"}],"timestamp":"2024-01-01T12:00:00Z"}
 ```
 
 # 7. Rebuild and redeploy
@@ -155,32 +158,9 @@ kind delete cluster --name interview-cluster
 
 ## Application Endpoints
 
-| Endpoint  | Method | Description                    |
-|-----------|--------|--------------------------------|
-| `/`       | GET    | Welcome message                |
-| `/health` | GET    | Health check (liveness/readiness) |
-| `/info`   | GET    | Application information        |
-
-## Configuration
-
-The application is configured via environment variables defined in the ConfigMap:
-
-| Variable      | Description              | Default           |
-|---------------|--------------------------|-------------------|
-| `APP_NAME`    | Application name         | interview-service |
-| `APP_ENV`     | Environment name         | development       |
-| `APP_PORT`    | Port to listen on        | 8080              |
-| `APP_VERSION` | Application version      | 1.0.0             |
-
-## Interview Notes
-
-This setup provides a foundation for testing infrastructure engineering skills:
-
-- Kubernetes resource management
-- Docker image building
-- Debugging container and pod issues
-- Understanding of probes and health checks
-- Service networking
-- ConfigMap and environment variable usage
-- Resource limits and requests
-- Security contexts
+| Endpoint  | Method | Description                            |
+|-----------|--------|----------------------------------------|
+| `/`       | GET    | Welcome message                        |
+| `/health` | GET    | Health check (liveness/readiness)      |
+| `/info`   | GET    | Application information                |
+| `/pods`   | GET    | List pods in namespace (requires RBAC) |
