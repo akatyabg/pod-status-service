@@ -10,17 +10,7 @@ spec:
   policyTypes:
     - Ingress
     - Egress
-  ingress:
-    # Allow traffic from any pod in the same namespace
-    - from:
-        - podSelector: {}
-      ports:
-        - protocol: TCP
-          port: 8080
-    # Allow traffic from outside the cluster (NodePort)
-    - ports:
-        - protocol: TCP
-          port: 8080
+  ingress: []
   egress:
     # Allow DNS resolution
     - to:
@@ -31,10 +21,3 @@ spec:
       ports:
         - protocol: UDP
           port: 53
-    # Allow traffic to Kubernetes API (for pod listing)
-    - to:
-        - ipBlock:
-            cidr: 0.0.0.0/0
-      ports:
-        - protocol: TCP
-          port: 443
